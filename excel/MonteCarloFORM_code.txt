@@ -1,0 +1,109 @@
+Option Explicit
+
+' ============================================================
+' MonteCarloFORM: collects the inputs, runs the model, shows results.
+' The calculation itself is in modModel.
+' ============================================================
+
+Private royaltyBox As MSForms.CheckBox
+
+' Runs each time the form opens. Adds the royalties checkbox, so it doesn't
+' have to be drawn by hand. If one was already drawn, that one is used.
+Private Sub UserForm_Initialize()
+    Dim c As MSForms.Control
+
+    For Each c In Me.Controls
+        If c.Name = "chkDeductRoyalties" Then Set royaltyBox = c
+    Next c
+
+    If royaltyBox Is Nothing Then
+        Set c = Me.Controls.Add("Forms.CheckBox.1", "chkDeductRoyalties", True)
+        c.Left = 760        ' empty space at the right, just below the Royalties row
+        c.Top = 176
+        c.Width = 170
+        c.Height = 20
+        Set royaltyBox = c
+        royaltyBox.Caption = "Deduct royalties before tax"
+    End If
+
+    royaltyBox.Value = True
+End Sub
+
+Private Sub GoButton_Click()
+    Dim p As ProjectInputs, results() As Double, problems As String
+
+    On Error GoTo Failed
+
+    problems = ""
+    p.LandOddsLow = ReadBox(TextBox1, "Land, low: % chance", problems)
+    p.LandLow = ReadBox(TextBox2, "Land, low: cost", problems)
+    p.LandOddsMid = ReadBox(TextBox3, "Land, middle: % chance", problems)
+    p.LandMid = ReadBox(TextBox4, "Land, middle: cost", problems)
+    p.LandOddsHigh = ReadBox(TextBox5, "Land, high: % chance", problems)
+    p.LandHigh = ReadBox(TextBox6, "Land, high: cost", problems)
+
+    p.RoyaltyLow = ReadBox(TextBox7, "Royalties: low", problems)
+    p.RoyaltyMode = ReadBox(TextBox8, "Royalties: mode", problems)
+    p.RoyaltyHigh = ReadBox(TextBox9, "Royalties: high", problems)
+    p.DeductRoyalties = CBool(royaltyBox.Value)
+
+    p.CapitalAve = ReadBox(TextBox10, "Depreciable capital: average", problems)
+    p.CapitalStdev = ReadBox(TextBox11, "Depreciable capital: st. dev.", problems)
+    p.WorkCapMin = ReadBox(TextBox12, "Working capital: min", problems)
+    p.WorkCapMax = ReadBox(TextBox13, "Working capital: max", problems)
+    p.StartupAve = ReadBox(TextBox14, "Startup costs: average", problems)
+    p.StartupStdev = ReadBox(TextBox15, "Startup costs: st. dev.", problems)
+
+    p.SalesLow = ReadBox(TextBox16, "Sales revenue: low", problems)
+    p.SalesMode = ReadBox(TextBox17, "Sales revenue: mode", problems)
+    p.SalesHigh = ReadBox(TextBox18, "Sales revenue: high", problems)
+    p.ProdLow = ReadBox(TextBox19, "Production costs: low", problems)
+    p.ProdMode = ReadBox(TextBox20, "Production costs: mode", problems)
+    p.ProdHigh = ReadBox(TextBox21, "Production costs: high", problems)
+
+    p.TaxOddsLow = ReadBox(TextBox22, "Tax, first rate: % chance", problems)
+    p.TaxRateLow = ReadBox(TextBox23, "Tax, first rate", problems)
+    p.TaxOddsHigh = ReadBox(TextBox24, "Tax, second rate: % chance", problems)
+    p.TaxRateHigh = ReadBox(TextBox25, "Tax, second rate", problems)
+    p.InterestMin = ReadBox(TextBox26, "Interest rate: min", problems)
+    p.InterestMax = ReadBox(TextBox27, "Interest rate: max", problems)
+    p.NumSims = CLng(ReadBox(TextBox28, "Number of simulations", problems))
+
+    ' Only check the values once every box holds a number
+    If problems = "" Then problems = CheckInputs(p)
+    If problems <> "" Then
+        MsgBox "Please fix these inputs:" & vbCrLf & vbCrLf & problems, vbExclamation, "Monte Carlo Simulation"
+        Exit Sub
+    End If
+
+    Application.ScreenUpdating = False
+    RunSimulations p, results
+    ShowResults results, p.DeductRoyalties
+    ThisWorkbook.Worksheets("HistogramView").Activate
+    Application.ScreenUpdating = True
+
+    MsgBox "This project makes money in " & _
+           Format(ThisWorkbook.Worksheets("HistogramView").Range("B2").Value, "0.0%") & _
+           " of simulations.", vbInformation, "Monte Carlo Simulation"
+    Exit Sub
+
+Failed:
+    Application.ScreenUpdating = True
+    MsgBox "The simulation stopped. Error " & Err.Number & ": " & Err.Description, _
+           vbCritical, "Monte Carlo Simulation"
+End Sub
+
+Private Sub QuitButton_Click()
+    Unload Me
+End Sub
+
+' Reads a number from a text box. Adds a line to problems if it isn't a number.
+Private Function ReadBox(ByVal box As MSForms.TextBox, ByVal label As String, _
+                         ByRef problems As String) As Double
+    If IsNumeric(box.Value) Then
+        ReadBox = CDbl(box.Value)
+    Else
+        ReadBox = 0
+        problems = problems & "- " & label & " needs a number." & vbCrLf
+    End If
+End Function

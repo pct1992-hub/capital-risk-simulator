@@ -1,0 +1,4 @@
+# The VBA editor needs Windows line endings, so store these files exactly as they are
+*.bas -text
+excel/*.txt -text
+*.xlsm binary

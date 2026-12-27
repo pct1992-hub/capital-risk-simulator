@@ -1,0 +1,14 @@
+{
+  "land": { "low": 5, "mid": 10, "high": 20, "odds_low": 40, "odds_mid": 20, "odds_high": 40 },
+  "royalties": { "low": 5, "mode": 15, "high": 20 },
+  "capital": { "average": 40, "stdev": 10 },
+  "working_capital": { "min": 14, "max": 23 },
+  "startup": { "average": 15, "stdev": 3 },
+  "sales": { "low": 40, "mode": 45, "high": 55 },
+  "production": { "low": 6, "mode": 8, "high": 9 },
+  "tax": { "rate_low": 0.35, "odds_low": 50, "rate_high": 0.40, "odds_high": 50 },
+  "interest": { "min": 0.10, "max": 0.15 },
+  "deduct_royalties": true,
+  "simulations": 10000,
+  "seed": 42
+}

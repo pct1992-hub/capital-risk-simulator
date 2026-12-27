@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+r/rsconnect/
+
+# Files Excel makes while a workbook is open
+~$*
