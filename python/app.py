@@ -282,9 +282,11 @@ st.title(f"This project makes money in {summary['share_positive']:.1%} of simula
 st.caption(f"{summary['simulations']:,} simulations. Royalties are taken out "
            f"{'before' if result['inputs']['deduct_royalties'] else 'after'} tax.")
 
-for column, (label, stat) in zip(st.columns(4), [("Average NPV", "average"), ("Median NPV", "median"),
-                                                 ("5th percentile", "p5"), ("95th percentile", "p95")]):
-    column.metric(label, money(summary[stat]).replace("$", "\\$"), border=True)
+# The four boxes share one row, and wrap onto a second when the window is too narrow for them
+with st.container(horizontal=True):
+    for label, stat in [("Average NPV", "average"), ("Median NPV", "median"),
+                        ("5th percentile", "p5"), ("95th percentile", "p95")]:
+        st.metric(label, money(summary[stat]).replace("$", "\\$"), border=True, width="stretch")
 st.caption("NPV (net present value) is what the project is worth in today's money, after all costs. "
            "One run in 20 falls below the 5th percentile, and one in 20 falls above the 95th.")
 

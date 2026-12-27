@@ -4,7 +4,10 @@
 
 With the example inputs, the project makes money in about **73%** of simulations. The average net present value (NPV) is about **$11.6 million**, and royalties affect the result most.
 
-**[Try it in your browser](https://pct1992-capital-risk-simulator.share.connect.posit.cloud)** (R version, no login)
+**Try it in your browser, no login needed:**
+
+- **[R version](https://pct1992-capital-risk-simulator.share.connect.posit.cloud)** (Shiny)
+- **[Python version](https://pct1992-capital-risk-simulator.streamlit.app/)** (Streamlit). If it's asleep, click the button to wake it.
 
 The same tool runs in Excel VBA, R (Shiny) and Python (Streamlit). All three give the same answer.
 
