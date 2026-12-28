@@ -78,7 +78,7 @@ Private Function CheckCase(ByVal ws As Worksheet, ByVal r As Long, ByVal label A
     End If
 End Function
 
-' Corrects the formulas on the hidden Main sheet and shows it.
+' Writes the formulas on the Main sheet and shows it.
 ' Main keeps its own sign rule: costs are negative there, except production cost.
 ' Safe to run more than once.
 Private Sub FixMainSheet()
@@ -111,7 +111,7 @@ Private Sub FixMainSheet()
         ws.Range("L" & r).Formula = "=K" & r & "+H" & r & "+(1-$M$3)*E" & r
     Next r
 
-    ' Year 15: working capital comes BACK (V9 took it out a second time), and land is sold
+    ' Year 15: working capital comes back, and land is sold
     ws.Range("L24").Formula = "=K24+H24+(1-$M$3)*E24+G24-C24-$M$5*D24"
 End Sub
 

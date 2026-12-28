@@ -65,24 +65,6 @@ With their own random numbers, the results differ slightly, as expected:
 
 The full comparison is in [comparison/excel_r_python.md](comparison/excel_r_python.md).
 
-## What was wrong in the original
-
-This started as an Excel workbook I built, version 9 (V9). It said the project made money about 71% of the time. A review found errors that happened to offset each other, so the answer looked reasonable for the wrong reasons.
-
-| Problem in V9 | Fix |
-| --- | --- |
-| The cost of capital was added to profit | Costs are entered as positive numbers and subtracted once |
-| One year of sales was compared with the whole project's costs | A full 15-year discounted cash flow |
-| Tax was charged on revenue, even in loss years | Tax applies to profit |
-| Low and high were swapped in the production cost formula | The correct triangular formula |
-| Royalties never went above their most likely value | The full range |
-| The first tax rate was always used | Both rates are drawn at their stated odds |
-| Results from earlier runs weren't cleared | Each run starts clean |
-| Working capital and interest rates were rounded | Any value in the range can be drawn |
-| The cash flow sheet added production costs and subtracted working capital twice | Both signs corrected |
-
-Fixing only the cost of capital took the result from about 70% to 0%. The other errors had been hiding how much it mattered.
-
 ## Run it yourself
 
 **Excel** for Windows:
@@ -139,7 +121,7 @@ The R tests need the `testthat` package, and the Python tests need `pytest`.
 | --- | --- |
 | `docs/` | The model specification: decisions, formulas and expected results |
 | `shared/` | The example inputs that both apps start from |
-| `excel/` | The corrected workbook, and its VBA as text |
+| `excel/` | The workbook, and its VBA as text |
 | `r/` | The R model, Shiny app and tests |
 | `python/` | The Python model, Streamlit app and tests |
 | `comparison/` | The results and scripts that show the versions agree |

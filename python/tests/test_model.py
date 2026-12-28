@@ -99,7 +99,6 @@ def test_normal_draws():
 
 
 def test_royalties_can_pass_the_mode():
-    """V9 never allowed this."""
     assert (draw_pert(np.random.default_rng(1), N, 5, 15, 20) > 15).mean() > 0.3
 
 

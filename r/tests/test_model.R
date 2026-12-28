@@ -72,7 +72,7 @@ test_that("every draw stays in its limits and averages correctly", {
   expect_lt(abs(sd(x) - 3), 0.05)
 })
 
-test_that("royalties can pass the mode, which V9 never allowed", {
+test_that("royalties can pass the mode", {
   set.seed(1)
   expect_gt(mean(draw_pert(N, 5, 15, 20) > 15), 0.3)
 })
